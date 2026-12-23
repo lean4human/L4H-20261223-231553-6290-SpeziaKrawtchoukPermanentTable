@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-231553-6290-SpeziaKrawtchoukPermanentTable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "4cca9df7504de9f2cef09e099f1e8b2c82148c24a3aaa13b7b8605327808da0d",
+      "source": {
+        "revision": "812e5cf0d2b425552eb489e92adeca258214e98b",
+        "path": "README.md",
+        "sha256": "4b18bcfaf3def27cc7b94a6d8ed11f4ea88d414705eb7f231bc24fca62b1a2ac",
+        "authors": [
+          "Stefano Spezia"
+        ],
+        "locator": "Stefano Spezia, OEIS A397445, revision fifteen, lines two through six and twelve through twenty five, the data and the four displayed matrices. The offset is on line thirty two.",
+        "prior_credit": "Stefano Spezia gave the table through size twenty in revision two, the matrices in revision four and the last entry in revision nine. The two programs in the entry print only through size seventeen."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nWrite $a(n)$ for its permanent, the sum over all permutations $\\sigma$ of the products $\\prod_{i=0}^{n-1}(K_n)_{i,\\sigma(i)}$, without permutation signs. Set $a(0)=1$.\n\nThe values through size twenty one are given below. Spaces within a number separate groups of digits.\n\n$a(0)=$ 1  \n$a(1)=$ 1  \n$a(2)=$ 0  \n$a(3)=$ 0  \n$a(4)=$ 24  \n$a(5)=$ 32  \n$a(6)=$ 0  \n$a(7)=$ 0  \n$a(8)=$ -8 883840  \n$a(9)=$ -250 675200  \n$a(10)=$ 0  \n$a(11)=$ 0  \n$a(12)=$ -14604 025724 682240  \n$a(13)=$ 292 718885 826099 937280  \n$a(14)=$ 0  \n$a(15)=$ 0  \n$a(16)=$ 279 549743 774208 227086 317226 131456  \n$a(17)=$ 3 675745 848073 184804 005233 540559 011840  \n$a(18)=$ 0  \n$a(19)=$ 0  \n$a(20)=$ 7627 800343 162470 610551 615645 522436 123639 409213 964288  \n$a(21)=$ 9835 850520 212342 615759 816040 579413 208770 643952 444693 807104\n\nThe first four nonempty matrices and their permanents are\n\n$$K_1=\\begin{pmatrix}1\\end{pmatrix},\\quad a(1)=1.$$\n\n$$K_2=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\quad a(2)=0.$$\n\n$$K_3=\\begin{pmatrix}1&1&1\\\\2&0&-2\\\\1&-1&1\\end{pmatrix},\\quad a(3)=0.$$\n\n$$K_4=\\begin{pmatrix}1&1&1&1\\\\3&1&-1&-3\\\\3&-1&-1&3\\\\1&-1&1&-1\\end{pmatrix},\\quad a(4)=24.$$",
+          "title": "Krawtchouk permanents through matrix size twenty one",
+          "value": "A vanishing criterion alone leaves both the signs and the magnitudes of the remaining entries undetermined."
+        },
+        "zh": {
+          "statement": "对非负整数 $n$，令 $K_n$ 为行、列均从 $0$ 编到 $n-1$ 的整数矩阵。第 $i$ 行第 $j$ 列的元素是多项式\n$$(1+x)^{n-1-j}(1-x)^j$$\n中 $x^i$ 的系数。规定 $K_0$ 为空矩阵。记积和式为 $a(n)$，即对所有排列 $\\sigma$，将乘积 $\\prod_{i=0}^{n-1}(K_n)_{i,\\sigma(i)}$ 直接相加，不带排列的正负号。规定 $a(0)=1$。\n\n从零阶到二十一阶的数值如下。数字内部的空格仅用于分组。\n\n$a(0)=$ 1  \n$a(1)=$ 1  \n$a(2)=$ 0  \n$a(3)=$ 0  \n$a(4)=$ 24  \n$a(5)=$ 32  \n$a(6)=$ 0  \n$a(7)=$ 0  \n$a(8)=$ -8 883840  \n$a(9)=$ -250 675200  \n$a(10)=$ 0  \n$a(11)=$ 0  \n$a(12)=$ -14604 025724 682240  \n$a(13)=$ 292 718885 826099 937280  \n$a(14)=$ 0  \n$a(15)=$ 0  \n$a(16)=$ 279 549743 774208 227086 317226 131456  \n$a(17)=$ 3 675745 848073 184804 005233 540559 011840  \n$a(18)=$ 0  \n$a(19)=$ 0  \n$a(20)=$ 7627 800343 162470 610551 615645 522436 123639 409213 964288  \n$a(21)=$ 9835 850520 212342 615759 816040 579413 208770 643952 444693 807104\n\n前四个非空矩阵及其积和式如下。\n\n$$K_1=\\begin{pmatrix}1\\end{pmatrix},\\quad a(1)=1.$$\n\n$$K_2=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\quad a(2)=0.$$\n\n$$K_3=\\begin{pmatrix}1&1&1\\\\2&0&-2\\\\1&-1&1\\end{pmatrix},\\quad a(3)=0.$$\n\n$$K_4=\\begin{pmatrix}1&1&1&1\\\\3&1&-1&-3\\\\3&-1&-1&3\\\\1&-1&1&-1\\end{pmatrix},\\quad a(4)=24.$$",
+          "title": "从零阶到二十一阶的 Krawtchouk 矩阵积和式",
+          "value": "消失判据只能指出哪些项为零。数表还给出了其余各项的符号和大小。"
+        }
+      }
+    }
+  }
 }
