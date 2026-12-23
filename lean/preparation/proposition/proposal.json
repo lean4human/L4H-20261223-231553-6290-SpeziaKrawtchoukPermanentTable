@@ -1,0 +1,147 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n X n Krawtchouk matrix",
+      "id": "size",
+      "lean_fragment": "Matrix (Fin n) (Fin n) ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1 <= i,j <= n",
+      "id": "indices",
+      "lean_fragment": "fun i j =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(n-1,i-1)*hypergeom([1-i, 1-j], [1-n], 2)",
+      "id": "entry",
+      "lean_fragment": "(-1 : ℤ) ^ k * (Nat.choose j.val k : ℤ) *\n      (Nat.choose (n - 1 - j.val) (i.val - k) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "hypergeom([1-i, 1-j]",
+      "id": "termination",
+      "lean_fragment": "Finset.range (min i.val j.val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is the permanent",
+      "id": "permanent",
+      "lean_fragment": "some (speziaMatrix n).permanent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,1,0,0,24,32,0,0,-8883840,-250675200,0,0,-14604025724682240,",
+      "id": "head",
+      "lean_fragment": "1,1,0,0,24,32,0,0,-8883840,-250675200,0,0,-14604025724682240,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "292718885826099937280,0,0,279549743774208227086317226131456,",
+      "id": "middle",
+      "lean_fragment": "292718885826099937280,0,0,279549743774208227086317226131456,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3675745848073184804005233540559011840,0,0,7627800343162470610551615645522436123639409213964288,9835850520212342615759816040579413208770643952444693807104",
+      "id": "tail",
+      "lean_fragment": "3675745848073184804005233540559011840,0,0,7627800343162470610551615645522436123639409213964288,9835850520212342615759816040579413208770643952444693807104",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3675745848073184804005233540559011840,0,0,7627800343162470610551615645522436123639409213964288,9835850520212342615759816040579413208770643952444693807104",
+      "id": "range",
+      "lean_fragment": "n ≤ 21 → speziaTable[n]?",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(1) = 1:",
+      "id": "one",
+      "lean_fragment": "!![1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2) = 0:",
+      "id": "two",
+      "lean_fragment": "!![1, 1; 1, -1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(3) = 0:",
+      "id": "three",
+      "lean_fragment": "!![1, 1, 1; 2, 0, -2; 1, -1, 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(4) = 24:",
+      "id": "four",
+      "lean_fragment": "!![1, 1, 1, 1; 3, 1, -1, -3; 3, -1, -1, 3; 1, -1, 1, -1]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-812e5cf0d2b425552eb489e92adeca258214e98b",
+  "reading": {
+    "en": {
+      "contribution": "A vanishing criterion alone leaves both the signs and the magnitudes of the remaining entries undetermined.",
+      "credit": "Stefano Spezia gave the table through size twenty in revision two, the matrices in revision four and the last entry in revision nine. The two programs in the entry print only through size seventeen.",
+      "motivation": "How large is the first nonzero permanent after the two consecutive zeros?",
+      "statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nWrite $a(n)$ for its permanent, the sum over all permutations $\\sigma$ of the products $\\prod_{i=0}^{n-1}(K_n)_{i,\\sigma(i)}$, without permutation signs. Set $a(0)=1$.\n\nThe values through size twenty one are given below. Spaces within a number separate groups of digits.\n\n$a(0)=$ 1  \n$a(1)=$ 1  \n$a(2)=$ 0  \n$a(3)=$ 0  \n$a(4)=$ 24  \n$a(5)=$ 32  \n$a(6)=$ 0  \n$a(7)=$ 0  \n$a(8)=$ -8 883840  \n$a(9)=$ -250 675200  \n$a(10)=$ 0  \n$a(11)=$ 0  \n$a(12)=$ -14604 025724 682240  \n$a(13)=$ 292 718885 826099 937280  \n$a(14)=$ 0  \n$a(15)=$ 0  \n$a(16)=$ 279 549743 774208 227086 317226 131456  \n$a(17)=$ 3 675745 848073 184804 005233 540559 011840  \n$a(18)=$ 0  \n$a(19)=$ 0  \n$a(20)=$ 7627 800343 162470 610551 615645 522436 123639 409213 964288  \n$a(21)=$ 9835 850520 212342 615759 816040 579413 208770 643952 444693 807104\n\nThe first four nonempty matrices and their permanents are\n\n$$K_1=\\begin{pmatrix}1\\end{pmatrix},\\quad a(1)=1.$$\n\n$$K_2=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\quad a(2)=0.$$\n\n$$K_3=\\begin{pmatrix}1&1&1\\\\2&0&-2\\\\1&-1&1\\end{pmatrix},\\quad a(3)=0.$$\n\n$$K_4=\\begin{pmatrix}1&1&1&1\\\\3&1&-1&-3\\\\3&-1&-1&3\\\\1&-1&1&-1\\end{pmatrix},\\quad a(4)=24.$$",
+      "title": "Krawtchouk permanents through matrix size twenty one"
+    },
+    "zh": {
+      "contribution": "消失判据只能指出哪些项为零。数表还给出了其余各项的符号和大小。",
+      "credit": "Stefano Spezia 在第二版列出零到二十阶的数值，第四版给出四个矩阵，第九版补上第二十一阶。原文的两个程序只输出到第十七阶。",
+      "motivation": "连续两个零之后，第一个非零积和式有多大？",
+      "statement": "对非负整数 $n$，令 $K_n$ 为行、列均从 $0$ 编到 $n-1$ 的整数矩阵。第 $i$ 行第 $j$ 列的元素是多项式\n$$(1+x)^{n-1-j}(1-x)^j$$\n中 $x^i$ 的系数。规定 $K_0$ 为空矩阵。记积和式为 $a(n)$，即对所有排列 $\\sigma$，将乘积 $\\prod_{i=0}^{n-1}(K_n)_{i,\\sigma(i)}$ 直接相加，不带排列的正负号。规定 $a(0)=1$。\n\n从零阶到二十一阶的数值如下。数字内部的空格仅用于分组。\n\n$a(0)=$ 1  \n$a(1)=$ 1  \n$a(2)=$ 0  \n$a(3)=$ 0  \n$a(4)=$ 24  \n$a(5)=$ 32  \n$a(6)=$ 0  \n$a(7)=$ 0  \n$a(8)=$ -8 883840  \n$a(9)=$ -250 675200  \n$a(10)=$ 0  \n$a(11)=$ 0  \n$a(12)=$ -14604 025724 682240  \n$a(13)=$ 292 718885 826099 937280  \n$a(14)=$ 0  \n$a(15)=$ 0  \n$a(16)=$ 279 549743 774208 227086 317226 131456  \n$a(17)=$ 3 675745 848073 184804 005233 540559 011840  \n$a(18)=$ 0  \n$a(19)=$ 0  \n$a(20)=$ 7627 800343 162470 610551 615645 522436 123639 409213 964288  \n$a(21)=$ 9835 850520 212342 615759 816040 579413 208770 643952 444693 807104\n\n前四个非空矩阵及其积和式如下。\n\n$$K_1=\\begin{pmatrix}1\\end{pmatrix},\\quad a(1)=1.$$\n\n$$K_2=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\quad a(2)=0.$$\n\n$$K_3=\\begin{pmatrix}1&1&1\\\\2&0&-2\\\\1&-1&1\\end{pmatrix},\\quad a(3)=0.$$\n\n$$K_4=\\begin{pmatrix}1&1&1&1\\\\3&1&-1&-3\\\\3&-1&-1&3\\\\1&-1&1&-1\\end{pmatrix},\\quad a(4)=24.$$",
+      "title": "从零阶到二十一阶的 Krawtchouk 矩阵积和式"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-231553-6290-SpeziaKrawtchoukPermanentTable",
+  "review_scope": {
+    "boundary_cases": "The list is indexed from zero through twenty one. The four matrix equalities also fix the orientation.",
+    "correspondence": {
+      "conclusion": "Each of the twenty two permanent values and the four displayed matrices agrees with the source.",
+      "correspondence": "Subtract one from both source indices. The alternating binomial convolution extracts the indicated coefficient. This is the finite polynomial form of the terminating hypergeometric expression in the entry, with no terms beyond the smaller index. The product uses the column convention of Feinsilver and Kocik. Size zero has no entries. The list is indexed from zero through twenty one. The four matrix equalities also fix the orientation.",
+      "definitions": "Both ends of the range are included. The signs of the entries are retained even though permutation signs are omitted.",
+      "hypotheses": "Every nonnegative size through twenty one.",
+      "reviewer": "site-review-n5hmDibZb5PhhAmUDJMkF4OSKafEzcKMDBxKJIGEnXM",
+      "scope": "The list is indexed from zero through twenty one. The four matrix equalities also fix the orientation.",
+      "source_statement": "For a nonnegative integer $n$, let $K_n$ be the integer matrix with rows and columns numbered from $0$ to $n-1$. Its entry in row $i$ and column $j$ is the coefficient of $x^i$ in\n$$(1+x)^{n-1-j}(1-x)^j.$$\nUse the empty matrix when $n=0$.\n\nWrite $a(n)$ for its permanent, the sum over all permutations $\\sigma$ of the products $\\prod_{i=0}^{n-1}(K_n)_{i,\\sigma(i)}$, without permutation signs. Set $a(0)=1$.\n\nThe values through size twenty one are given below. Spaces within a number separate groups of digits.\n\n$a(0)=$ 1  \n$a(1)=$ 1  \n$a(2)=$ 0  \n$a(3)=$ 0  \n$a(4)=$ 24  \n$a(5)=$ 32  \n$a(6)=$ 0  \n$a(7)=$ 0  \n$a(8)=$ -8 883840  \n$a(9)=$ -250 675200  \n$a(10)=$ 0  \n$a(11)=$ 0  \n$a(12)=$ -14604 025724 682240  \n$a(13)=$ 292 718885 826099 937280  \n$a(14)=$ 0  \n$a(15)=$ 0  \n$a(16)=$ 279 549743 774208 227086 317226 131456  \n$a(17)=$ 3 675745 848073 184804 005233 540559 011840  \n$a(18)=$ 0  \n$a(19)=$ 0  \n$a(20)=$ 7627 800343 162470 610551 615645 522436 123639 409213 964288  \n$a(21)=$ 9835 850520 212342 615759 816040 579413 208770 643952 444693 807104\n\nThe first four nonempty matrices and their permanents are\n\n$$K_1=\\begin{pmatrix}1\\end{pmatrix},\\quad a(1)=1.$$\n\n$$K_2=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\quad a(2)=0.$$\n\n$$K_3=\\begin{pmatrix}1&1&1\\\\2&0&-2\\\\1&-1&1\\end{pmatrix},\\quad a(3)=0.$$\n\n$$K_4=\\begin{pmatrix}1&1&1&1\\\\3&1&-1&-3\\\\3&-1&-1&3\\\\1&-1&1&-1\\end{pmatrix},\\quad a(4)=24.$$"
+    },
+    "dependencies": "Integer matrices on finite ordinals, binomial coefficients and finite sums. The selected invariant is taken from Mathlib for the given matrix size.",
+    "domains": "Both ends of the range are included. The signs of the entries are retained even though permutation signs are omitted.",
+    "nonvacuity": "The empty permanent is one. Sizes two and three give zero, and size four gives twenty four.",
+    "preparer": "site-publication-812e5cf0d2b425552eb489e92adeca258214e98b",
+    "reviewer": "site-review-n5hmDibZb5PhhAmUDJMkF4OSKafEzcKMDBxKJIGEnXM",
+    "source_sha256": "4b18bcfaf3def27cc7b94a6d8ed11f4ea88d414705eb7f231bc24fca62b1a2ac",
+    "target_digest": "4cca9df7504de9f2cef09e099f1e8b2c82148c24a3aaa13b7b8605327808da0d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefano Spezia"
+    ],
+    "locator": "Stefano Spezia, OEIS A397445, revision fifteen, lines two through six and twelve through twenty five, the data and the four displayed matrices. The offset is on line thirty two.",
+    "path": "README.md",
+    "prior_credit": "Stefano Spezia gave the table through size twenty in revision two, the matrices in revision four and the last entry in revision nine. The two programs in the entry print only through size seventeen.",
+    "revision": "812e5cf0d2b425552eb489e92adeca258214e98b",
+    "sha256": "4b18bcfaf3def27cc7b94a6d8ed11f4ea88d414705eb7f231bc24fca62b1a2ac"
+  },
+  "source_digest": "4b18bcfaf3def27cc7b94a6d8ed11f4ea88d414705eb7f231bc24fca62b1a2ac",
+  "sources": {
+    "README.md": {
+      "sha256": "4b18bcfaf3def27cc7b94a6d8ed11f4ea88d414705eb7f231bc24fca62b1a2ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Permanent\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.Data.Nat.Choose.Basic\n\ndef speziaMatrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j =>\n  ∑ k ∈ Finset.range (min i.val j.val + 1),\n    (-1 : ℤ) ^ k * (Nat.choose j.val k : ℤ) *\n      (Nat.choose (n - 1 - j.val) (i.val - k) : ℤ)\n\ndef speziaTable : List ℤ :=\n  [1,1,0,0,24,32,0,0,-8883840,-250675200,0,0,-14604025724682240,292718885826099937280,0,0,279549743774208227086317226131456,3675745848073184804005233540559011840,0,0,7627800343162470610551615645522436123639409213964288,9835850520212342615759816040579413208770643952444693807104]\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, n ≤ 21 → speziaTable[n]? = some (speziaMatrix n).permanent) ∧\n  speziaMatrix 1 = !![1] ∧\n  speziaMatrix 2 = !![1, 1; 1, -1] ∧\n  speziaMatrix 3 = !![1, 1, 1; 2, 0, -2; 1, -1, 1] ∧\n  speziaMatrix 4 = !![1, 1, 1, 1; 3, 1, -1, -3; 3, -1, -1, 3; 1, -1, 1, -1]\n",
+    "state": "preparing",
+    "target_digest": "4cca9df7504de9f2cef09e099f1e8b2c82148c24a3aaa13b7b8605327808da0d"
+  },
+  "target_id": "proposition"
+}
