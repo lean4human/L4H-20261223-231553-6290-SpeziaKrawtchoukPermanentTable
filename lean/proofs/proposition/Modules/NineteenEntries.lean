@@ -1,5 +1,5 @@
 import MoreEntries
-import Block16
+import Reflected16
 
 theorem speziaTable_at_most_21_except_17_20_21 (n : ℕ) (bound : n ≤ 21)
     (h17 : n ≠ 17) (h20 : n ≠ 20) (h21 : n ≠ 21) :
